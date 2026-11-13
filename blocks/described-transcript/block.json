@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "describewright/described-transcript",
+	"version": "1.0.0",
+	"title": "Described transcript",
+	"category": "media",
+	"icon": "visibility",
+	"description": "Shows a video's speech and its audio descriptions as text, in time order. Click a time to jump the player there.",
+	"keywords": [ "audio description", "accessibility", "transcript", "wcag" ],
+	"textdomain": "describewright",
+	"attributes": {
+		"attachmentId": { "type": "number", "default": 0 },
+		"lang": { "type": "string", "default": "" },
+		"collapsed": { "type": "boolean", "default": true },
+		"showTimes": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true },
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "describewright-transcript",
+	"viewScript": "describewright-transcript-view",
+	"render": "file:./render.php"
+}

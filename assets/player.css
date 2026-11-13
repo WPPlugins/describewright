@@ -1,0 +1,76 @@
+.describewright-ad {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 16px;
+	font-size: 15px;
+}
+.describewright-ad__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 6px 14px 6px 8px;
+	border: 2px solid currentColor;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.describewright-ad__button[aria-pressed="true"] {
+	background: #1e1e1e;
+	border-color: #1e1e1e;
+	color: #fff;
+}
+.describewright-ad__button:focus-visible,
+.describewright-ad__lang:focus-visible {
+	outline: 3px solid #005fcc;
+	outline-offset: 2px;
+}
+.describewright-ad__icon {
+	display: inline-block;
+	padding: 2px 6px;
+	border: 2px solid currentColor;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+}
+.describewright-ad__lang {
+	min-height: 44px;
+	padding: 4px 8px;
+	font: inherit;
+}
+.describewright-ad__live {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.describewright-ad__now {
+	flex-basis: 100%;
+	margin: 0;
+	padding: 8px 12px;
+	border-left: 4px solid currentColor;
+	border-radius: 0 6px 6px 0;
+	background: rgba(127, 127, 127, 0.12);
+	font-size: 16px;
+	line-height: 1.45;
+}
+.describewright-ad__now[hidden] {
+	display: none;
+}
+@media (prefers-color-scheme: dark) {
+	.describewright-ad__button[aria-pressed="true"] {
+		background: #fff;
+		border-color: #fff;
+		color: #111;
+	}
+}
