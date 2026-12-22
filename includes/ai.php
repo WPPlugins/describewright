@@ -80,6 +80,12 @@ function ask_wp( $system, $text, $images, $labels ) {
 	if ( ! wp_ai_ready() ) {
 		return new \WP_Error( 'describewright_no_ai', __( 'WordPress AI is not set up. Add a provider whose models can look at images under Settings → Connectors.', 'describewright' ), array( 'status' => 400 ) );
 	}
+	// WordPress' AI client gives up after 30 seconds by default. That is short for up to 14 pictures and 8
+	// descriptions, or for a model that thinks before it answers, so this one request gets 180 seconds.
+	$timeout = function () {
+		return 180;
+	};
+	add_filter( 'wp_ai_client_default_request_timeout', $timeout );
 	try {
 		$prompt = $text;
 		foreach ( $labels as $i => $label ) {
@@ -92,8 +98,9 @@ function ask_wp( $system, $text, $images, $labels ) {
 		}
 		$out = $b->generate_text();
 	} catch ( \Throwable $e ) {
-		return new \WP_Error( 'describewright_ai', $e->getMessage(), array( 'status' => 502 ) );
+		$out = new \WP_Error( 'describewright_ai', $e->getMessage(), array( 'status' => 502 ) );
 	}
+	remove_filter( 'wp_ai_client_default_request_timeout', $timeout );
 	return is_wp_error( $out ) ? $out : (string) $out;
 }
 

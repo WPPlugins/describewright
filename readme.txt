@@ -2,9 +2,9 @@
 Contributors: karelialabs
 Tags: audio description, accessibility, wcag, video, ada
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,10 @@ In `wp-content/uploads/describewright/`, one `.vtt` file per video and language.
 4. Settings: the style of the descriptions and how the player reads them.
 
 == Changelog ==
+
+= 1.0.14 =
+* Fix: a WordPress AI provider that needs more than 30 seconds for an answer (many pictures, or a model that thinks before it answers) no longer ends in "Operation timed out". One request may now take up to 180 seconds.
+* Tested with WordPress 7.2.
 
 = 1.0.13 =
 * Describewright now works only through WordPress AI: the provider you set up under Settings → Connectors. The plugin's own AI service settings and API key field are gone, so a provider and its key are set up once for all of WordPress. Requires WordPress 7.0 or later.

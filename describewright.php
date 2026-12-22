@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Describewright – AI Audio Description for Accessible Video
  * Description:       Write audio descriptions for your WordPress videos with AI: it looks at the video, finds the pauses in the speech and describes what viewers who cannot see the screen would miss. Review and edit, then publish as a descriptions track with an audio-description button in the player.
- * Version:           1.0.13
+ * Version:           1.0.14
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Author:            Karelia Labs
@@ -23,7 +23,7 @@ if ( defined( 'DESCRIBEWRIGHT_VERSION' )
 	return;
 }
 
-define( 'DESCRIBEWRIGHT_VERSION', '1.0.13' );
+define( 'DESCRIBEWRIGHT_VERSION', '1.0.14' );
 define( 'DESCRIBEWRIGHT_FILE', __FILE__ );
 define( 'DESCRIBEWRIGHT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DESCRIBEWRIGHT_URL', plugin_dir_url( __FILE__ ) );
